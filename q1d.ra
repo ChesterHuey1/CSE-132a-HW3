@@ -1,0 +1,3 @@
+customerLoanTypes = \project_{cname, type} (borrower \join_{lno = no} loan)
+allTypes = \project_{type} (loan)
+\rename_{name} (customerLoanTypes \div allTypes)

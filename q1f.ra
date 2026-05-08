@@ -1,0 +1,12 @@
+B   = \project_{cname, lno} (borrower)
+B1  = \rename_{c1, lno} (B)
+B2  = \rename_{c2, lno} (B)
+n1  = \rename_{c1} (\project_{name} (customer))
+n2  = \rename_{c2} (\project_{name} (customer))
+allPairs     = \project_{c1, c2} (\select_{c1 < c2} (n1 \cross n2))
+pairsC1Loans = allPairs \njoin B1
+pairsC2Loans = allPairs \njoin B2
+c1HasLoanNotC2 = \project_{c1, c2} (pairsC1Loans \diff (pairsC1Loans \njoin B2))
+c2HasLoanNotC1 = \project_{c1, c2} (pairsC2Loans \diff (pairsC2Loans \njoin B1))
+badPairs = c1HasLoanNotC2 \union c2HasLoanNotC1
+\rename_{name1, name2} (allPairs \diff badPairs)

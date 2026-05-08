@@ -1,8 +1,0 @@
-loanCounts = \rename_{no, cnt} (
-  aggr_{no; count(cname)} (loan \lojoin_{no = lno} borrower)
-)
-loanCountsWithType = loanCounts \njoin \project_{no, type} (loan)
-typeAvg = \rename_{type, avgcnt} (aggr_{type; avg(cnt)} (loanCountsWithType))
-\project_{no} (
-  \select_{cnt > avgcnt} (loanCountsWithType \njoin typeAvg)
-)
